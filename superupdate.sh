@@ -9,7 +9,7 @@ if ! [[ -d "$HOME/logs" ]]; then
     mkdir -vp "$HOME/logs"
 fi
 
-shortname="$(basename "$0")"
+shortname="$(basename "$0" .sh)"
 
 logfile="$HOME/logs/$shortname.log"
 
