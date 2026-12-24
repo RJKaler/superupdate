@@ -1,8 +1,9 @@
 #!/bin/bash
 
+#This is much more robust than my original. In this current form, an update is done on the following package managers: apt, snap and flatpak. 
+#I'm still testing the code but so far am pleased with the results. 
+
 set -euo pipefail
-
-
 
 if ! [[ -d "$HOME/logs" ]]; then
     mkdir -vp "$HOME/logs"
@@ -23,9 +24,11 @@ proc() {
 }
 
 {
-
     sudo apt-get update &&
-    sudo apt-get upgrade -y
+    sudo apt-get upgrade -y &&
+    sudo snap refresh
+    sudo systemctl daemon-reload
+    flatpak update -y --noninteractive
     proc
     echo "finished!"
 
