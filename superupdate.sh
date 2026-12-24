@@ -28,6 +28,7 @@ proc() {
     sudo apt-get upgrade -y &&
     sudo snap refresh &&
     sudo systemctl daemon-reload &&
+    #flatpak updates may require sudo 
     flatpak update -y --noninteractive &&
     proc
     echo "finished!"
