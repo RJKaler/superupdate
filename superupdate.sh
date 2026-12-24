@@ -26,9 +26,9 @@ proc() {
 {
     sudo apt-get update &&
     sudo apt-get upgrade -y &&
-    sudo snap refresh
-    sudo systemctl daemon-reload
-    flatpak update -y --noninteractive
+    sudo snap refresh &&
+    sudo systemctl daemon-reload &&
+    flatpak update -y --noninteractive &&
     proc
     echo "finished!"
 
