@@ -9,7 +9,7 @@ if ! [[ -d "$HOME/logs" ]]; then
     mkdir -vp "$HOME/logs"
 fi
 
-shortname="$(basename "$0" .sh)"
+shortname="$(basename "$0")"
 
 logfile="$HOME/logs/$shortname.log"
 
@@ -18,7 +18,6 @@ proc() {
         echo "updated via superupdate"
         date
         echo "========================="
-
     } >> "$logfile"
 
 }
@@ -27,9 +26,9 @@ proc() {
     sudo apt-get update &&
     sudo apt-get upgrade -y &&
     sudo snap refresh &&
-    sudo systemctl daemon-reload &&
-    #flatpak updates may require sudo 
-    flatpak update -y --noninteractive &&
+    sudo  systemctl daemon-reload  &&
+    echo "Interpreting Flatpak state..." &&
+    flatpak update -y | grep -v '^$' &&
     proc
     echo "finished!"
 
