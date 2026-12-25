@@ -31,5 +31,4 @@ proc() {
     flatpak update -y | grep -v '^$' &&
     proc
     echo "finished!"
-
 } 2>&1  | tee -a "$logfile"
